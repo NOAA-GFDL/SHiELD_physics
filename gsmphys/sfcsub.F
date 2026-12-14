@@ -6166,8 +6166,7 @@
 !
       if (kgds1 .eq. 4) then         ! grib file on gaussian grid
         kspla=4
-        !call splat_r8(kspla, jmax, a, w)
-        call splat_r8(jmax, a, w)
+        call splat(kspla, jmax, a, w)
 !
         radi = 180.0 / (4.*atan(1.))
         do  j=1,jmax
@@ -6667,8 +6666,7 @@ cjfe      call gaulat(gaul,jmxin)
 cjfe
 !
           kspla=4
-          !call splat(kspla, jmxin, a, w)
-          call splat_r8 (jmxin, a, w)
+          call splat(kspla, jmxin, a, w)
 !
           radi = 180.0 / (4.*atan(1.))
           do  n=1,jmxin
@@ -6892,8 +6890,7 @@ cjfe
       real (kind=kind_io8) radi
       real (kind=kind_io8) a(k), w(k), gaul(k)
 !
-      !call splat(4, k, a, w)
-      call splat_r8(k, a, w)
+      call splat(4, k, a, w)
 !
       radi = 180.0 / (4.*atan(1.))
       do  n=1,k
